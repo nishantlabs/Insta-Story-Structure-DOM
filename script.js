@@ -6,11 +6,21 @@ var arr = [
     { dp: "https://plus.unsplash.com/premium_photo-1669704098876-2a38eb10e56a?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", story: "https://plus.unsplash.com/premium_photo-1669704099099-4201af3fca39?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" }
 ]
 
-var clutter = ""
+var storya = document.querySelector("#storya");
+var clutter = "";
 arr.forEach(function (elem, idx) {
     clutter += `<div class="story">
-                <img src="${elem.dp}" alt="">
-            </div>`
-})
+            <img id="${idx}"src="${elem.dp}" alt="">
+        </div>`
+});
 
-document.querySelector("#storya").innerHTML = clutter
+storya.innerHTML = clutter;
+
+storya.addEventListener("click",function(dets){
+    document.querySelector("#full-screen").style.display = "block"
+    document.querySelector("#full-screen").style.backgroundImage = `url(${arr[dets.target.id].story})`
+
+    setTimeout(function(){
+        document.querySelector("#full-screen").style.display = "none"
+    },3000)
+});

@@ -16,9 +16,11 @@ body{
 #card{
     background-color: white;
     height: 480px;
-    width: 350px;
-    border-radius: 10px;
+    width: 310px;
+    border-radius: 15px;
+    overflow: hidden;
     border:3px solid black;
+    position: relative;
 }
 #storya{
     height: 120px;
@@ -49,4 +51,15 @@ body{
     object-fit: cover;
     object-position: center;
     border-radius: 50%;
+}
+
+#full-screen{
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    border-radius: 5px;
+    display: none;
+    
 }
